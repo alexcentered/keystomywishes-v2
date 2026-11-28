@@ -1,17 +1,20 @@
-# Keys to My Wishes v2
+# Keys to My Wishes
 
-Static marketing site for [Keys to My Wishes](https://keystomywishes.com/) and safeCircl. The redesign merges both products into one site: the home page covers the vault, check-ins, and Personal Affairs Organizer, and `/safecircl/` covers everyday check-ins.
+Static marketing site and a clickable product demo for [Keys to My Wishes](https://keystomywishes.com/) and SafeCircl. GitHub Pages serves this repository from the root of `main`.
 
 ## Preview
 
 https://alexcentered.github.io/keystomywishes-v2/
 
-Publish GitHub Pages from the `main` branch, folder `/` (root). The site is then served under that subpath. Internal links and assets are relative, so pages, CSS, JavaScript, and images resolve there. Canonical and Open Graph URLs still point at keystomywishes.com. There is no custom domain on this preview.
+Internal links are relative, so the site works under `/keystomywishes-v2/`. Canonical URLs for the home page and SafeCircl still point at keystomywishes.com. There is no custom domain on this preview.
 
-## In this repo
+## Pages
 
-- `index.html`, `safecircl/`, `assets/`, `favicon.ico`, `robots.txt`, `sitemap.xml` — the site
-- `tools/build.py` — regenerates the HTML in place
-- `docs/ANALYSIS.md` — design analysis of the current public sites
+- `/` — marketing home, with real public prices and links to each audience
+- `/safecircl/` — SafeCircl as a Keys To My Wishes feature, with live demo frames
+- `/app/` — logged-in demo (example data in this browser only)
+- `/for/families/`, `/for/seniors/`, `/for/solo/`, `/for/caregivers/`, `/for/business-owners/`
 
-No trackers, and no third-party scripts or fonts.
+`tools/build.py` checks links and the no-blue color rule. `python3 tools/build.py --pages` rewrites only the audience pages. The site does not need a build step to be published.
+
+No trackers. The demo never asks for a password and does not call an API.
